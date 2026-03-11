@@ -1,0 +1,129 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Smart Savings Goal Tracker</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=DM+Serif+Display:ital@0;1&family=DM+Sans:wght@300;400;500;600&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body class="light-mode">
+
+  <!-- Confetti container -->
+  <div id="confetti-container"></div>
+
+  <!-- HEADER -->
+  <header>
+    <div class="header-inner">
+      <div class="brand">
+        <span class="brand-icon">◈</span>
+        <div>
+          <h1 class="brand-title">Smart Savings</h1>
+          <p class="brand-sub">Goal Tracker</p>
+        </div>
+      </div>
+      <div class="header-actions">
+        <button class="tip-btn-header" id="headerTipBtn">💡 Get Tip</button>
+        <button class="theme-toggle" id="themeToggle" aria-label="Toggle dark mode">
+          <span class="toggle-track">
+            <span class="toggle-thumb"></span>
+          </span>
+          <span class="toggle-label" id="toggleLabel">Dark</span>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <!-- TIP BANNER -->
+  <div class="tip-banner" id="tipBanner" style="display:none;">
+    <span class="tip-icon">✦</span>
+    <p id="tipText"></p>
+    <button class="tip-close" onclick="closeTip()">×</button>
+  </div>
+
+  <!-- MAIN -->
+  <main>
+
+    <!-- SUMMARY STRIP -->
+    <section class="summary-strip" id="summaryStrip">
+      <div class="summary-card">
+        <p class="s-label">Total Goals</p>
+        <p class="s-value" id="totalGoals">0</p>
+      </div>
+      <div class="summary-card">
+        <p class="s-label">Total Saved</p>
+        <p class="s-value" id="totalSaved">₹0</p>
+      </div>
+      <div class="summary-card">
+        <p class="s-label">Total Target</p>
+        <p class="s-value" id="totalTarget">₹0</p>
+      </div>
+      <div class="summary-card">
+        <p class="s-label">Goals Achieved</p>
+        <p class="s-value" id="goalsAchieved">0</p>
+      </div>
+    </section>
+
+    <div class="layout">
+
+      <!-- LEFT: ADD FORM -->
+      <aside class="sidebar">
+        <div class="form-card">
+          <h2 class="form-title">New Goal</h2>
+          <p class="form-sub">Define your next milestone</p>
+
+          <div class="field">
+            <label for="goalName">Goal Name</label>
+            <input type="text" id="goalName" placeholder="e.g. Laptop Fund" autocomplete="off" />
+          </div>
+          <div class="field">
+            <label for="targetAmount">Target Amount (₹)</label>
+            <input type="number" id="targetAmount" placeholder="50000" min="1" />
+          </div>
+          <div class="field">
+            <label for="currentSavings">Current Savings (₹)</label>
+            <input type="number" id="currentSavings" placeholder="0" min="0" />
+          </div>
+          <div class="field">
+            <label for="deadline">Deadline (months)</label>
+            <input type="number" id="deadline" placeholder="12" min="1" />
+          </div>
+          <button class="add-btn" id="addGoalBtn">+ Add Goal</button>
+          <p class="form-error" id="formError"></p>
+        </div>
+
+        <!-- Chart Panel -->
+        <div class="chart-card" id="chartPanel" style="display:none;">
+          <h3 class="chart-title">Overview</h3>
+          <canvas id="overviewChart" width="240" height="240"></canvas>
+          <div class="chart-legend" id="chartLegend"></div>
+        </div>
+      </aside>
+
+      <!-- RIGHT: GOALS DASHBOARD -->
+      <section class="goals-section">
+        <div class="section-header">
+          <h2 class="section-title">Your Goals</h2>
+          <p class="section-sub" id="goalCount">No goals yet — add one to get started.</p>
+        </div>
+        <div class="goals-grid" id="goalsGrid">
+          <!-- Empty state -->
+          <div class="empty-state" id="emptyState">
+            <div class="empty-icon">◎</div>
+            <p>Your savings goals will appear here.</p>
+          </div>
+        </div>
+      </section>
+
+    </div>
+  </main>
+
+  <footer>
+    <p>Smart Savings Goal Tracker &mdash; Built for your financial future ✦</p>
+  </footer>
+
+  <script src="script.js"></script>
+</body>
+</html>
